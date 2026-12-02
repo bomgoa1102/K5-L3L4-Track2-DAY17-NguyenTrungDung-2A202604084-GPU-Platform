@@ -1,0 +1,5 @@
+# Dự đoán trước khi đo, với 8 worker.
+n_workers: 8
+w1_route_cost: {threads: 0.6, processes: 2.0, async: 0.3, why: "Dự đoán Python thuần bị giới hạn khi dùng threads; processes có thể tận dụng nhiều lõi."}
+w2_checksum: {threads: 3.0, processes: 3.0, async: 1.0, why: "Dự đoán mã thư viện C tận dụng được tính song song; async ít ảnh hưởng đến tính toán."}
+w3_remote_call: {threads: 0.5, processes: 0.5, async: 0.5, why: "Dự đoán chờ IO và chi phí điều phối làm chậm cả ba cách."}
