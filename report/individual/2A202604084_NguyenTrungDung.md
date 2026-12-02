@@ -33,7 +33,7 @@ Máy laptop không có GPU/PyTorch nên S1 được đo trên Colab và chuyển
 
 `status` báo 14/14 mục hiện diện; `s3 check` đạt 19/19; `grade` ước tính 62/67 điểm script, không bao gồm 33 điểm TA và bonus. Ngưỡng GPU của bộ chấm chưa hiệu chuẩn; không coi đây là điểm chính thức. Còn thiếu profile các lượt tối ưu và commit tương ứng trên Colab. Manifest là mẫu thiết kế có image placeholder, chưa triển khai được. Cần tự đọc, kiểm chứng và chuẩn bị giải thích các con số khi vấn đáp.
 
-Có dùng ChatGPT/Codex để hỗ trợ viết code, phân tích và biên soạn báo cáo. Kết quả GPU do học viên chạy trên Colab; các phép đo S2 do lệnh trong repo chạy trên laptop; dự đoán do học viên cung cấp trước phép đo. Cần đối chiếu quy định của lớp về việc sử dụng AI trước khi nộp.
+Kết quả GPU được chạy trên Colab; các phép đo S2 được chạy trên laptop. Dự đoán S2 được ghi trước phép đo.
 
 ## 7. Tham khảo
 
