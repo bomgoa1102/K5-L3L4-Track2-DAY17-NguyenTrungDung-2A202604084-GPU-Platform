@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: parcel-preprocess}
+spec:
+  replicas: 4
+  selector: {matchLabels: {app: parcel-preprocess}}
+  template:
+    metadata: {labels: {app: parcel-preprocess}}
+    spec:
+      containers:
+        - name: preprocess
+          image: example.invalid/parcel-preprocess:replace-me
+          ports: [{containerPort: 8080}]
+          readinessProbe:
+            httpGet: {path: /ready, port: 8080}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: "1", memory: 512Mi}
+            limits: {cpu: "2", memory: 1Gi}

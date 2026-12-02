@@ -1,0 +1,65 @@
+app:
+  name: Phân loại ảnh kiện hàng
+  one_line: Trạm phân loại gửi ảnh kiện và nhận nhãn để định tuyến.
+load:
+  peak_rps: 100
+  peak_to_avg: 4
+  slo_p95_ms: 2000
+  assumption_why: Giả định 100 ảnh/s lúc cao điểm, trung bình 25 ảnh/s, cần đo tải
+    thực tế.
+tiers:
+- name: preprocess
+  kind: Deployment
+  bound: cpu
+  load_share: 1.0
+  per_replica_rps: 40
+  target_util: 0.7
+  replicas_peak: 4
+  replicas_min: 1
+  latency_s: 0.05
+  in_flight: 5
+  cold_start_s: 2
+  scale_signal: queue_depth
+  gpu:
+    type: none
+    per_replica: 0
+    sharing: none
+- name: inference
+  kind: Deployment
+  bound: gpu
+  load_share: 1.0
+  per_replica_rps: 2631.1658508683972
+  target_util: 0.7
+  replicas_peak: 1
+  replicas_min: 1
+  latency_s: 0.1
+  in_flight: 10
+  cold_start_s: 0.22538117499971122
+  scale_signal: queue_depth
+  gpu:
+    type: Tesla T4
+    per_replica: 1
+    sharing: dedicated
+evidence:
+  from_s1:
+    X_gpu_img_s: 2631.1658508683972
+    T_cold_s: 0.22538117499971122
+  from_s2:
+    queue_policy_p95_wait_s: 1
+    cpu_policy_p95_wait_s: 197
+cost:
+  gpu_hour_usd: 0.35
+  gpu_hours_per_day_min: 24
+  gpu_hours_per_day_peak: 24
+  usd_per_1k_requests: 0.003888888888888889
+failure_modes:
+- what: Ảnh mờ hoặc thiếu sáng
+  detect: Theo dõi confidence thấp và tỷ lệ ảnh hỏng theo camera
+  respond: Chuyển ảnh vào hàng kiểm tra thủ công và báo bảo trì camera
+- what: Hàng ảnh tăng đột biến do mạng trạm phục hồi
+  detect: Queue depth và tuổi tác vụ vượt ngưỡng
+  respond: Tăng worker, giới hạn nhận việc, chuyển kiện quá hạn sang luồng thủ công
+- what: Model load lỗi hoặc GPU hết bộ nhớ
+  detect: Readiness thất bại, đếm lỗi OOM và số replica sẵn sàng
+  respond: Không nhận traffic, khởi động lại, chuyển sang replica dự phòng hoặc xử
+    lý thủ công

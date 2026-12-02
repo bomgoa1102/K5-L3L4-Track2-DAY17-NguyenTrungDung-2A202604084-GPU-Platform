@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: parcel-inference}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: parcel-inference}}
+  template:
+    metadata: {labels: {app: parcel-inference}}
+    spec:
+      containers:
+        - name: model
+          image: example.invalid/parcel-inference:replace-me
+          ports: [{containerPort: 8080}]
+          readinessProbe:
+            httpGet: {path: /ready-model-loaded, port: 8080}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: "1", memory: 2Gi, nvidia.com/gpu: 1}
+            limits: {cpu: "2", memory: 4Gi, nvidia.com/gpu: 1}
