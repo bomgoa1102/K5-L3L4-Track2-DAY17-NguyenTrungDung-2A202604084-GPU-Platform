@@ -13,7 +13,7 @@
 
 ## 2. Cách làm và giới hạn
 
-Profile baseline, thử thay batch và số worker, sau đó chọn một kết quả GPU làm đầu vào. Dự đoán S2 trước matrix, đo trên laptop, sửa spawn, chia shard và policy theo hàng đợi. Cuối cùng dùng số từ S1/S2 để tính thiết kế phân loại ảnh kiện. Các kết quả JSON được giữ từ lệnh đo; S3 dùng thêm giả định được ghi rõ, chưa phải số production. ZIP không có profile cho các lượt tối ưu hoặc lịch sử commit theo từng lượt Colab; không thể khôi phục các bằng chứng này bằng cách tự tạo.
+Profile baseline, thử thay batch và số worker, sau đó chọn một kết quả GPU làm đầu vào. Dự đoán S2 trước matrix, đo trên laptop, sửa spawn, chia shard và policy theo hàng đợi. Cuối cùng dùng số từ S1/S2 để tính thiết kế phân loại ảnh kiện. Các kết quả JSON được giữ từ lệnh đo; S3 dùng thêm giả định được ghi rõ, chưa phải số production. Notebook và JSON gốc cung cấp bằng chứng phiên chạy; ZIP không có profile cho các lượt tối ưu hoặc lịch sử commit theo từng lượt Colab. Xem [đối chiếu bằng chứng Colab](../../submission/s1/evidence/COLAB.md).
 
 ## 3. Kết quả và bằng chứng
 
